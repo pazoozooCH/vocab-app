@@ -343,6 +343,11 @@ On failure, Playwright saves screenshots, video, and a full trace to `test-resul
 
 Vercel auto-deploys on every push to `main` via GitHub integration. No manual steps needed.
 
+GitHub Actions (`.github/workflows/ci.yaml`) runs the checks of `npm run check:all` on every PR and
+push to `main`: lint, unit and integration tests, build, and the Playwright e2e tests, against a
+local Supabase started in the runner. It needs no secrets: the keys come from `supabase status`, and
+the e2e tests mock the translation API.
+
 Database migrations are **not** auto-deployed. After adding a new migration, push it manually:
 ```bash
 npx supabase db push
@@ -357,3 +362,21 @@ npx supabase db push
 - For renames: add new column → copy data → drop old column (across separate migrations if needed)
 - Test migrations locally with `npm run db:reset` before pushing to production
 - Always review the migration SQL before running `npm run db:push`
+
+## Dependency updates (Renovate)
+
+The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies current with
+`renovate.json`: npm and the GitHub Actions with their runner labels.
+
+- Every Monday morning, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
+  and patch updates, and merges it on its own once CI is green. Vercel then deploys it. With no
+  checks, or a red one, it does not merge.
+- Each major gets a PR of its own, to be merged by hand.
+- A release must be three days old before Renovate offers it, and at most five Renovate PRs are open
+  at once.
+- The **Dependency Dashboard** issue shows what is open or waiting, and lets you start or rebase a PR.
+- Closing a PR without merging it ignores that update: for a major, the whole major.
+- To keep a package back, add a rule to `renovate.json`, such as
+  `{ "matchPackageNames": ["some-package"], "enabled": false }`.
+- The Supabase CLI is a devDependency, so that CI and `npx supabase` use the version this
+  `supabase/config.toml` works with. v3 is a major and needs `[inbucket]` renamed to `[local_smtp]`.

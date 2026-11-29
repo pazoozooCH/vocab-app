@@ -74,6 +74,10 @@ src/
 - Do not bundle unrelated changes in a single commit
 - Keep commits small enough to be reviewable
 
+### Dependencies
+
+- Renovate updates the dependencies (see "Dependency updates (Renovate)" in `README.md`): do not bump a version by hand as part of other work unless asked.
+
 ### Database Migrations
 
 - **Both production and local databases contain real data. Migrations MUST NOT lose data.**

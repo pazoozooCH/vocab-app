@@ -34,16 +34,14 @@ export function AddWordPage() {
   const [showLiveDupes, setShowLiveDupes] = useState(false)
   useEffect(() => {
     const trimmed = word.trim()
-    if (trimmed.length < 3) {
-      setDebouncedWord('')
-      return
-    }
-    const timer = setTimeout(() => setDebouncedWord(trimmed), 300)
+    const timer = setTimeout(() => setDebouncedWord(trimmed.length >= 3 ? trimmed : ''), 300)
     return () => clearTimeout(timer)
   }, [word])
+  // Below 3 characters the search stops at once, without waiting for the timer.
+  const liveSearchWord = word.trim().length >= 3 ? debouncedWord : ''
 
   const { words: liveDuplicates, total: liveDupeTotal } = useWords({
-    search: debouncedWord || undefined,
+    search: liveSearchWord || undefined,
     language,
   })
 
@@ -224,14 +222,14 @@ export function AddWordPage() {
               autoFocus
               disabled={isLoading}
             />
-            {debouncedWord && liveDupeTotal > 0 && (
+            {liveSearchWord && liveDupeTotal > 0 && (
               <div className="live-duplicates" id="live-duplicates">
                 <button
                   type="button"
                   className="live-duplicates__toggle"
                   onClick={() => setShowLiveDupes(!showLiveDupes)}
                 >
-                  {liveDupeTotal} existing word{liveDupeTotal !== 1 ? 's' : ''} matching "{debouncedWord}"
+                  {liveDupeTotal} existing word{liveDupeTotal !== 1 ? 's' : ''} matching "{liveSearchWord}"
                   <span className="live-duplicates__arrow">{showLiveDupes ? '\u25B2' : '\u25BC'}</span>
                 </button>
                 {showLiveDupes && (
@@ -241,7 +239,7 @@ export function AddWordPage() {
                         key={w.id}
                         word={w}
                         deckName={getDeckName(w.deckId, decks)}
-                        highlight={debouncedWord}
+                        highlight={liveSearchWord}
                       />
                     ))}
                   </div>

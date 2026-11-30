@@ -6,12 +6,24 @@
   "schedule": ["* * * * 1"],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "description": "A minor or patch security fix joins the weekly group at the newest version, so packages that must move together, such as Angular's, do; a major one gets a PR of its own.",
+    "groupName": "{{#if isMajor}}{{depName}}{{else}}all non-major dependencies{{/if}}",
+    "vulnerabilityFixStrategy": "highest"
+  },
   "packageRules": [
     {
       "description": "The weekly group is never held back by open majors.",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "prConcurrentLimit": 0,
       "prHourlyLimit": 0
+    },
+    {
+      "description": "Majors of GitHub Actions merge on their own once the PR build is green. One that breaks a workflow the PR build doesn't run, such as a deploy, is fixed forward. Runner labels stay manual.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true
     }
   ]
 }

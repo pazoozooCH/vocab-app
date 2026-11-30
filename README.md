@@ -371,7 +371,9 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - Every Monday, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
   and patch updates, and merges it on its own once CI is green. Vercel then deploys it. With no
   checks, or a red one, it does not merge.
-- Each major gets a PR of its own, to be merged by hand.
+- Each major gets a PR of its own, to be merged by hand. GitHub Actions majors are the exception:
+  they merge on their own once CI is green, and one that breaks something CI doesn't run is fixed
+  afterwards. Runner labels such as `ubuntu-24.04` stay manual.
 - A release must be three days old before Renovate offers it. At most five majors are open at once,
   and two new ones an hour; the minor and patch PR has no limit, so open majors never hold it back.
 - The **Dependency Dashboard** issue shows what is open or waiting, and lets you start or rebase a PR.
@@ -379,7 +381,9 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - To keep a package back, add a rule to `renovate.json`, such as
   `{ "matchPackageNames": ["some-package"], "enabled": false }`.
 - Dependabot alerts are on (Settings → Code security) and only report known vulnerabilities.
-  Renovate reads them and opens a fix PR right away. Dependabot's own PRs stay off, so that only
-  Renovate opens PRs: it also updates runner labels and automerges, which Dependabot cannot.
+  Renovate reads them: a minor or patch fix joins the weekly PR, without the three days' wait, and a
+  major one gets a PR of its own. Tick the weekly PR on the dashboard for an urgent fix. Dependabot's
+  own PRs stay off, so that only Renovate opens PRs: it also updates runner labels and automerges,
+  which Dependabot cannot.
 - The Supabase CLI is a devDependency, so that CI and `npx supabase` use the version this
   `supabase/config.toml` works with. v3 is a major and needs `[inbucket]` renamed to `[local_smtp]`.

@@ -12,6 +12,13 @@
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "prConcurrentLimit": 0,
       "prHourlyLimit": 0
+    },
+    {
+      "description": "Majors of GitHub Actions merge on their own once the PR build is green. One that breaks a workflow the PR build doesn't run, such as a deploy, is fixed forward. Runner labels stay manual.",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true
     }
   ]
 }

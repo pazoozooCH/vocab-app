@@ -371,7 +371,9 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - Every Monday, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
   and patch updates, and merges it on its own once CI is green. Vercel then deploys it. With no
   checks, or a red one, it does not merge.
-- Each major gets a PR of its own, to be merged by hand.
+- Each major gets a PR of its own, to be merged by hand. GitHub Actions majors are the exception:
+  they merge on their own once CI is green, and one that breaks something CI doesn't run is fixed
+  afterwards. Runner labels such as `ubuntu-24.04` stay manual.
 - A release must be three days old before Renovate offers it. At most five majors are open at once,
   and two new ones an hour; the minor and patch PR has no limit, so open majors never hold it back.
 - The **Dependency Dashboard** issue shows what is open or waiting, and lets you start or rebase a PR.

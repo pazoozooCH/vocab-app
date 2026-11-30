@@ -368,12 +368,12 @@ npx supabase db push
 The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies current with
 `renovate.json`: npm and the GitHub Actions with their runner labels.
 
-- Every Monday morning, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
+- Every Monday, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
   and patch updates, and merges it on its own once CI is green. Vercel then deploys it. With no
   checks, or a red one, it does not merge.
 - Each major gets a PR of its own, to be merged by hand.
-- A release must be three days old before Renovate offers it, and at most five Renovate PRs are open
-  at once.
+- A release must be three days old before Renovate offers it. At most five majors are open at once,
+  and two new ones an hour; the minor and patch PR has no limit, so open majors never hold it back.
 - The **Dependency Dashboard** issue shows what is open or waiting, and lets you start or rebase a PR.
 - Closing a PR without merging it ignores that update: for a major, the whole major.
 - To keep a package back, add a rule to `renovate.json`, such as

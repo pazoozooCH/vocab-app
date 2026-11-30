@@ -3,7 +3,15 @@
   "description": "See README.md, 'Dependency updates (Renovate)'.",
   "extends": ["config:recommended", "group:allNonMajor", ":automergeMinor"],
   "timezone": "Europe/Zurich",
-  "schedule": ["* 0-6 * * 1"],
+  "schedule": ["* * * * 1"],
   "prConcurrentLimit": 5,
-  "minimumReleaseAge": "3 days"
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "The weekly group is never held back by open majors.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "prConcurrentLimit": 0,
+      "prHourlyLimit": 0
+    }
+  ]
 }

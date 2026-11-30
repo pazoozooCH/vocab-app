@@ -371,6 +371,9 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - Every Monday, Europe/Zurich, it updates one PR, `renovate/all-minor-patch`, with all minor
   and patch updates, and merges it on its own once CI is green. Vercel then deploys it. With no
   checks, or a red one, it does not merge.
+- Also every Monday, one PR, `renovate/lock-file-maintenance`, rebuilds `package-lock.json` within
+  the ranges `package.json` allows, and merges the same way. It brings the fixes of indirect
+  dependencies, which the minor and patch PR never moves.
 - Each major gets a PR of its own, to be merged by hand. GitHub Actions majors are the exception:
   they merge on their own once CI is green, and one that breaks something CI doesn't run is fixed
   afterwards. Runner labels such as `ubuntu-24.04` stay manual.

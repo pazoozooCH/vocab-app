@@ -381,7 +381,9 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - To keep a package back, add a rule to `renovate.json`, such as
   `{ "matchPackageNames": ["some-package"], "enabled": false }`.
 - Dependabot alerts are on (Settings → Code security) and only report known vulnerabilities.
-  Renovate reads them and opens a fix PR right away. Dependabot's own PRs stay off, so that only
-  Renovate opens PRs: it also updates runner labels and automerges, which Dependabot cannot.
+  Renovate reads them: a minor or patch fix joins the weekly PR, without the three days' wait, and a
+  major one gets a PR of its own. Tick the weekly PR on the dashboard for an urgent fix. Dependabot's
+  own PRs stay off, so that only Renovate opens PRs: it also updates runner labels and automerges,
+  which Dependabot cannot.
 - The Supabase CLI is a devDependency, so that CI and `npx supabase` use the version this
   `supabase/config.toml` works with. v3 is a major and needs `[inbucket]` renamed to `[local_smtp]`.

@@ -6,6 +6,11 @@
   "schedule": ["* * * * 1"],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "vulnerabilityAlerts": {
+    "description": "A minor or patch security fix joins the weekly group at the newest version, so packages that must move together, such as Angular's, do; a major one gets a PR of its own.",
+    "groupName": "{{#if isMajor}}{{depName}}{{else}}all non-major dependencies{{/if}}",
+    "vulnerabilityFixStrategy": "highest"
+  },
   "packageRules": [
     {
       "description": "The weekly group is never held back by open majors.",

@@ -103,7 +103,7 @@ src/
 
 - All deployment is automated — no manual steps
 - Use Vercel CLI or GitHub integration for frontend/serverless deployment
-- Use Supabase CLI for database migrations (`supabase db push`)
+- Use Supabase CLI for database migrations: `npm run db:push`, which is `supabase db push --remote`. A bare `supabase db push` targets the local stack since CLI v3, not production.
 - CI/CD pipeline runs: lint → type-check → unit tests → e2e tests → deploy
 - Deployment scripts live in `scripts/` or are defined in `package.json`
 - Environment variables are managed via Vercel project settings (never committed)

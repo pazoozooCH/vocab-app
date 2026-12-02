@@ -412,6 +412,8 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - Closing a PR without merging it ignores that update: for a major, the whole major.
 - To keep a package back, add a rule to `renovate.json`, such as
   `{ "matchPackageNames": ["some-package"], "enabled": false }`.
+- TypeScript is held below 7 by such a rule, until typescript-eslint supports TypeScript 7. Lift
+  it once typescript-eslint names 7 in its peer range.
 - Dependabot alerts are on (Settings → Code security) and only report known vulnerabilities.
   Renovate reads them: a minor or patch fix joins the weekly PR, without the three days' wait, and a
   major one gets a PR of its own. Tick the weekly PR on the dashboard for an urgent fix. Dependabot's

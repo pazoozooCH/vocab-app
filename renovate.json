@@ -6,13 +6,14 @@
   "schedule": ["* * * * 1"],
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "vulnerabilityAlerts": {
     "description": "A minor or patch security fix joins the weekly group at the newest version, so packages that must move together, such as Angular's, do; a major one gets a PR of its own.",
     "groupName": "{{#if isMajor}}{{depName}}{{else}}all non-major dependencies{{/if}}",
     "vulnerabilityFixStrategy": "highest"
   },
   "lockFileMaintenance": {
-    "description": "Each Monday one PR rebuilds the npm lockfile within the ranges package.json allows, and merges once the PR build is green. It brings the fixes of indirect dependencies, which the weekly group never moves.",
+    "description": "Each Monday one PR rebuilds the npm lockfile within the ranges package.json allows, and merges once the PR build is green. It brings the fixes of indirect dependencies, which the weekly group never moves. A lockfile has no release date to wait for, so Renovate passes minimumReleaseAge to npm as --before instead (minimumReleaseAgePackageManagerSync): without it the PR waits on its stability-days check for good.",
     "enabled": true,
     "automerge": true,
     "schedule": ["* * * * 1"]

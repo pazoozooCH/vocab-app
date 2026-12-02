@@ -54,7 +54,7 @@ function apiDevServer(): Plugin {
         const env = loadEnv('development', process.cwd(), '')
         Object.assign(process.env, env)
 
-        const { handleTranslate } = await import('./api/_translate-handler')
+        const { handleTranslate } = await import('./api/_translate-handler.ts')
 
         const result = await handleTranslate(
           body,

@@ -26,6 +26,11 @@
       "prHourlyLimit": 0
     },
     {
+      "description": "TypeScript stays below 7 until typescript-eslint supports it: typescript-eslint 8 accepts TypeScript below 6.1 only, and TypeScript 7, the native port, has no compiler API it can load. Lift this once typescript-eslint names 7 in its peer range.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Majors of GitHub Actions merge on their own once the PR build is green. One that breaks a workflow the PR build doesn't run, such as a deploy, is fixed forward. Runner labels stay manual.",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],

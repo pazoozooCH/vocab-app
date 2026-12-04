@@ -244,8 +244,35 @@ npm run dev
 | Production | Supabase Cloud | `https://<project-ref>.supabase.co` | Live app |
 
 - **Local**: started with `npx supabase start`, stopped with `npx supabase stop`. Data can be reset with `npx supabase db reset`.
-- **Production**: cloud project, migrations applied with `npx supabase db push`.
+- **Production**: cloud project, migrations applied with `npm run db:push`, which runs
+  `npx supabase db push --remote`. Since Supabase CLI v3 a bare `npx supabase db push` targets the
+  **local** stack and leaves production untouched; with `--remote` it asks before it changes
+  production.
 - Migrations live in `supabase/migrations/` and are developed locally first, then pushed to production.
+- Local emails (sign-up, magic links) are caught by Mailpit at `http://127.0.0.1:54324`, configured
+  as `[local_smtp]` in `supabase/config.toml`.
+
+#### Local database from before Supabase CLI v3
+
+A local database first started with CLI v2 has the `pg_net` extension, which v2 installed on its
+own; no migration of this app uses it. v3 leaves database webhooks off and tries to drop `pg_net` on
+start, as `postgres`, but `supabase_admin` owns it, so `npx supabase start` fails with
+`must be owner of extension pg_net (SQLSTATE 42501)`. Fix it once per machine, without losing data:
+
+```bash
+npx supabase stop        # keeps the data volume
+docker run -d --rm --name vocab-pgnet-fix --network none \
+  -v supabase_db_vocab-app:/var/lib/postgresql/data -e POSTGRES_PASSWORD=postgres \
+  public.ecr.aws/supabase/postgres:17.12.0.006 \
+  postgres -c config_file=/etc/postgresql/postgresql.conf
+docker exec vocab-pgnet-fix psql -U supabase_admin -h localhost -d postgres -c 'drop extension pg_net;'
+docker stop vocab-pgnet-fix
+npx supabase start
+```
+
+The image tag is the one the failed `npx supabase start` pulled (`docker images | grep supabase/postgres`).
+This concerns local stacks only. Production is a hosted project, where Supabase manages the
+extensions, and `db push` applies only our migrations.
 
 ### Testing Strategy
 
@@ -350,8 +377,10 @@ the e2e tests mock the translation API.
 
 Database migrations are **not** auto-deployed. After adding a new migration, push it manually:
 ```bash
-npx supabase db push
+npm run db:push
 ```
+It runs `npx supabase db push --remote`: without `--remote`, Supabase CLI v3 pushes to the local
+stack only. It asks for confirmation before it changes production.
 
 ### Database migration safety
 
@@ -383,10 +412,12 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - Closing a PR without merging it ignores that update: for a major, the whole major.
 - To keep a package back, add a rule to `renovate.json`, such as
   `{ "matchPackageNames": ["some-package"], "enabled": false }`.
+- TypeScript is held below 7 by such a rule, until typescript-eslint supports TypeScript 7. Lift
+  it once typescript-eslint names 7 in its peer range.
 - Dependabot alerts are on (Settings → Code security) and only report known vulnerabilities.
   Renovate reads them: a minor or patch fix joins the weekly PR, without the three days' wait, and a
   major one gets a PR of its own. Tick the weekly PR on the dashboard for an urgent fix. Dependabot's
   own PRs stay off, so that only Renovate opens PRs: it also updates runner labels and automerges,
   which Dependabot cannot.
 - The Supabase CLI is a devDependency, so that CI and `npx supabase` use the version this
-  `supabase/config.toml` works with. v3 is a major and needs `[inbucket]` renamed to `[local_smtp]`.
+  `supabase/config.toml` works with: v3, with `[local_smtp]` where v2 had `[inbucket]`.

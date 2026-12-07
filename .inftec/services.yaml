@@ -1,0 +1,42 @@
+# The services of this repository for the InfTec workbench (inftec build, test, lint, format, and
+# run), which reads this file from its clone when the repository was added with
+# 'inftec repo add'. The keys are described in the workbench's docs/services.md.
+services:
+  vocab-app:
+    dir: .
+    install:
+      argv: [npm, ci]
+      lockfile: package-lock.json
+      when: lockfile-changed
+    commands:
+      build:
+        argv: [npm, run, build]
+      test:
+        argv: [npm, test, --, --reporter=default, --reporter=json, "--outputFile.json={report}"]
+        select: ["{tests}"]
+        report:
+          format: vitest-json
+          path: "{report}"
+      lint:
+        argv: [npm, run, lint]
+      format:
+        argv: [npm, run, format]
+      run:
+        argv: [npm, run, dev, --, --port, "${port}", --strictPort]
+    port:
+      default: 5173
+      offset: 5
+    ready:
+      url: http://localhost:${port}/
+      timeout: 120
+    # The local Supabase stack, which 'npm run db:start' starts outside the workbench. Its API
+    # (Kong) is what the app and the integration tests talk to. The tests also need
+    # SUPABASE_SECRET_KEY in .env, which 'npm run db:start' prints.
+    requires:
+      run: &supabase
+        - container: supabase_kong_vocab-app
+          port: 54321
+          hint: >-
+            Start it with 'npm run db:start', preferably in the main clone repos/vocab-app, so that
+            its containers mount no workspace.
+      test: *supabase

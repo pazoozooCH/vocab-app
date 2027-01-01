@@ -4,6 +4,7 @@
   "extends": ["config:recommended", "group:allNonMajor", ":automergeMinor"],
   "timezone": "Europe/Zurich",
   "schedule": ["* * * * 1"],
+  "dependencyDashboard": { "labels": ["dependency-dashboard"] },
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgePackageManagerSync": true,

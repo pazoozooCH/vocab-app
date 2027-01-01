@@ -413,6 +413,7 @@ The [Mend Renovate app](https://github.com/apps/renovate) keeps the dependencies
 - A release must be three days old before Renovate offers it. At most five majors are open at once,
   and two new ones an hour; the minor and patch PR has no limit, so open majors never hold it back.
 - The **Dependency Dashboard** issue shows what is open or waiting, and lets you start or rebase a PR.
+  It carries the label `dependency-dashboard`, so issue searches can leave it out.
 - Closing a PR without merging it ignores that update: for a major, the whole major.
 - To keep a package back, add a rule to `renovate.json`, such as
   `{ "matchPackageNames": ["some-package"], "enabled": false }`.
